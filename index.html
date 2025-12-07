@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contoh Website — Navigasi & Login</title>
+  <style>
+    /* ===== Reset & base ===== */
+    :root{
+      --bg: #0f172a; /* dark navy */
+      --card: #0b1220;
+      --accent: #06b6d4; /* teal */
+      --muted: #94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071026 0%, #071428 60%);color:#e6eef8}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ===== Layout ===== */
+    .container{max-width:1000px;margin:32px auto;padding:0 20px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:600}
+    nav a:hover{background:var(--glass);color:#fff}
+
+    .cta{background:var(--accent);color:#042a2d;padding:8px 12px;border-radius:8px;font-weight:700}
+
+    /* ===== Mobile nav ===== */
+    .burger{display:none;background:none;border:0;color:var(--muted);font-size:22px}
+    @media (max-width:720px){
+      nav{display:none;position:absolute;top:68px;right:20px;background:linear-gradient(180deg, rgba(10,14,20,0.9), rgba(8,12,16,0.85));backdrop-filter:blur(6px);padding:12px;border-radius:12px;flex-direction:column;width:200px}
+      .burger{display:block}
+    }
+
+    /* ===== Main content ===== */
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start}
+    @media (max-width:920px){.grid{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:24px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(2,6,23,0.6);}
+
+    h1{margin:0 0 8px;font-size:28px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+
+    /* ===== Login form ===== */
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:var(--muted)}
+    input[type="email"],input[type="password"]{padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:15px}
+    input:focus{outline:2px solid rgba(6,182,212,0.14);border-color:rgba(6,182,212,0.35)}
+    .row{display:flex;gap:8px;align-items:center}
+    .btn{padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#042a2d}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .muted{color:var(--muted);font-size:13px}
+
+    .hint{font-size:13px;color:#a7e4ea;background:rgba(6,182,212,0.06);padding:10px;border-radius:8px}
+    .error{color:#ffb4b4;background:rgba(255,85,85,0.06);padding:10px;border-radius:8px}
+
+    /* ===== Protected area (demo) ===== */
+    .dashboard{padding:18px;border-radius:12px;background:linear-gradient(180deg,#071027 0%,#071428 60%);border:1px solid rgba(255,255,255,0.02)}
+
+    /* ===== Footer ===== */
+    footer{margin-top:40px;padding:18px 0;color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">Z</div>
+        <div>
+          <div style="font-weight:800">Zalzz Web</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Navigasi + Login (HTML & CSS)</div>
+        </div>
+      </div>
+
+      <button class="burger" aria-label="Menu" id="burger">☰</button>
+
+      <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#login" class="cta" id="login-link">Login</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section class="card" id="home">
+        <h1>Welcome!</h1>
+        <p class="lead">Website ini dibuat oleh Zalfa untuk mempelajari HTML dan CSS.</p>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <div class="card">
+              <h3 style="margin-top:0">Fitur</h3>
+              <ul class="muted">
+                <li>Navigasi responsif (desktop & mobile)</li>
+                <li>Form login dengan validasi client-side</li>
+                <li>Seksi "dashboard" yang muncul setelah login (demo)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="width:220px">
+            <div class="card">
+              <h3 style="margin-top:0">Tips</h3>
+              <p class="muted" style="margin:0">Untuk otentikasi nyata, gabungkan backend (mis. Node, Django) dan protokol aman (HTTPS, hashing password).</p>
+            </div>
+          </div>
+        </div>
+
+        <footer style="margin-top:18px" aria-hidden="true">&copy; 2025 — Zalfa Zain Muafa</footer>
+      </section>
+
+      <aside>
+        <div class="card" id="login">
+          <h2 style="margin-top:0">Login</h2>
+          <p class="muted">Masukkan email dan kata sandi. (Demo: user@example.com / password123)</p>
+
+          <div id="message" role="status" aria-live="polite"></div>
+
+          <form id="loginForm" autocomplete="on">
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="nama@contoh.com" required />
+            </div>
+            <div>
+              <label for="password">Kata sandi</label>
+              <input id="password" name="password" type="password" placeholder="••••••••" required minlength="6" />
+            </div>
+            <div class="row">
+              <button type="submit" class="btn btn-primary">Masuk</button>
+              <button type="button" class="btn btn-ghost" id="fillDemo">Isi demo</button>
+            </div>
+          </form>
+
+          <div style="margin-top:12px">
+            <div class="hint">Zalfa: Jangan mudah percaya pada seseorang, Ini hanya demo jangan taruh akun asli! .</div>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Dashboard (demo)</h3>
+          <div id="dashboardArea" class="dashboard muted">Anda belum login.</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // ===== Mobile menu toggle =====
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    burger.addEventListener('click', ()=>{
+      if(nav.style.display === 'flex') nav.style.display = '';
+      else nav.style.display = 'flex';
+    });
+
+    // ===== Demo login logic (client-side only) =====
+    const loginForm = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+    const dashboardArea = document.getElementById('dashboardArea');
+    const fillDemo = document.getElementById('fillDemo');
+    const loginLink = document.getElementById('login-link');
+
+    // Demo credentials (for learning purposes only)
+    const DEMO_USER = {email: 'user@example.com', password: 'password123'};
+
+    fillDemo.addEventListener('click', ()=>{
+      document.getElementById('email').value = DEMO_USER.email;
+      document.getElementById('password').value = DEMO_USER.password;
+    });
+
+    // Smooth-scroll to login when menu clicked (desktop/mobile)
+    loginLink.addEventListener('click', (e)=>{
+      e.preventDefault();
+      document.getElementById('login').scrollIntoView({behavior:'smooth', block:'center'});
+      if(window.innerWidth <= 720) nav.style.display = '';
+    });
+
+    loginForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      // Basic validation
+      if(!email || !password){
+        showMessage('Harap isi semua kolom.', 'error');
+        return;
+      }
+
+      // Simulate authentication
+      if(email.toLowerCase() === DEMO_USER.email && password === DEMO_USER.password){
+        showMessage('Login berhasil! Mengisi dashboard...', 'hint');
+        showDashboard(email);
+        loginForm.reset();
+      } else {
+        showMessage('Email atau kata sandi salah.', 'error');
+      }
+    });
+
+    function showMessage(text, type){
+      message.innerHTML = '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      if(type === 'error') div.className = 'error';
+      else div.className = 'hint';
+      message.appendChild(div);
+      // remove after 5s
+      setTimeout(()=>{ if(message.contains(div)) message.removeChild(div); }, 5000);
+    }
+
+    function showDashboard(userEmail){
+      dashboardArea.innerHTML = `
+        <div style="font-weight:700;margin-bottom:8px">Selamat, ${escapeHtml(userEmail)}!</div>
+        <div class="muted">Ini adalah area demo yang hanya muncul setelah login. Untuk aplikasi nyata, buat halaman terproteksi di server.</div>
+        <div style="margin-top:12px"><button class="btn btn-ghost" id="logout">Logout</button></div>
+      `;
+      document.getElementById('logout').addEventListener('click', ()=>{
+        dashboardArea.textContent = 'Anda belum login.';
+        showMessage('Anda berhasil logout.', 'hint');
+      });
+    }
+
+    // Simple escape for injected text (very small helper)
+    function escapeHtml(str){
+      return str.replace(/[&<>"']/g, (c)=>({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"
+      }[c]));
+    }
+
+    // Accessibility: close nav if user resizes to desktop
+    window.addEventListener('resize', ()=>{ if(window.innerWidth > 720) nav.style.display = ''; });
+  </script>
+</body>
+</html>
